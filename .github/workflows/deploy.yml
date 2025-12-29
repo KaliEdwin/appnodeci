@@ -1,0 +1,16 @@
+name: Deploy a Render
+
+on:
+  push:
+    branches:
+      - master  # Se activa cuando subes algo a la rama master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Desplegar en Render
+        run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
